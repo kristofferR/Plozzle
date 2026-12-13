@@ -1265,7 +1265,7 @@ final class PlozziOSAppModel {
         let build = info?["CFBundleVersion"] as? String ?? "Unknown"
         let providers = Set(accounts.map(\.server.provider.displayName)).sorted()
         return CrashReportContext.make(
-            bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.thatcube.Plozz",
+            bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.kristofferr.Plozzle",
             version: version,
             build: build,
             providers: providers,

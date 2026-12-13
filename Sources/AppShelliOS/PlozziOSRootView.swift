@@ -209,7 +209,7 @@ public struct PlozziOSRootView: View {
             }
         }
         .onOpenURL { url in
-            if url.scheme == "plozz", url.host == "widget" {
+            if url.scheme == "plozzle", url.host == "widget" {
                 pendingWidgetTap = url
                 return
             }
