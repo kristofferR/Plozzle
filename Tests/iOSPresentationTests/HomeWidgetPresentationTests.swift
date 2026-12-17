@@ -104,7 +104,7 @@ final class HomeWidgetPresentationTests: XCTestCase {
         for count in [1, 3] {
             let cards = titles.prefix(count).enumerated().map { index, title in
                 HomeWidgetCard(id: "\(index)", title: title, releaseDate: now.addingTimeInterval(86_400),
-                               destination: URL(string: "plozz://library/\(index)"))
+                               destination: URL(string: "plozzle://library/\(index)"))
             }
             let snapshot = HomeWidgetSnapshot(scope: "viewer", updatedAt: now, watching: cards, upcoming: cards)
             for shelf in [WidgetShelf.watching, .upcoming] {

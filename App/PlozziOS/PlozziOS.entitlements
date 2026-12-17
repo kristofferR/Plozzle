@@ -6,7 +6,7 @@
     <true/>
     <key>com.apple.security.application-groups</key>
     <array>
-        <string>group.com.thatcube.Plozz</string>
+        <string>group.com.kristofferr.Plozzle</string>
     </array>
     <!-- Push Notifications: CloudKit (CKSyncEngine) delivers SILENT pushes when
          another device changes the synced config, which wake this app to fetch —
@@ -30,7 +30,7 @@
          ID's devices. NEVER stores tokens/passwords. -->
     <key>com.apple.developer.icloud-container-identifiers</key>
     <array>
-        <string>iCloud.com.thatcube.Plozz</string>
+        <string>iCloud.com.kristofferr.Plozzle</string>
     </array>
     <key>com.apple.developer.icloud-services</key>
     <array>

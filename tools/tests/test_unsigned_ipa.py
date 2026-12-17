@@ -28,7 +28,7 @@ class UnsignedIPATests(unittest.TestCase):
         suffix, point = (("Widgets", "com.apple.widgetkit-extension") if platform == "ios"
                          else ("TopShelf", "com.apple.tv-top-shelf"))
         return {
-            "CFBundleIdentifier": "com.thatcube.Plozz.selfbuild" + ("." + suffix if extension else ""),
+            "CFBundleIdentifier": "com.kristofferr.Plozzle.selfbuild" + ("." + suffix if extension else ""),
             "CFBundleExecutable": suffix if extension else "Plozz",
             **({"NSExtension": {"NSExtensionPointIdentifier": point}} if extension else {}),
             "CFBundleSupportedPlatforms": [ipa.PLATFORMS[platform][2]],
@@ -112,7 +112,7 @@ class UnsignedIPATests(unittest.TestCase):
                 with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                     ipa.verify_info(dict(self.info(), **{key: value}), "ios")
         with self.assertRaises(ValueError):
-            ipa.verify_info(dict(self.info(), CFBundleIdentifier="com.thatcube.Plozz"), "ios")
+            ipa.verify_info(dict(self.info(), CFBundleIdentifier="com.kristofferr.Plozzle"), "ios")
         with self.assertRaises(ValueError):
             ipa.verify_info(self.info("tvos"), "ios")
         with self.assertRaises(ValueError):
@@ -195,7 +195,7 @@ class UnsignedIPATests(unittest.TestCase):
         extension = app / "PlugIns/Widgets.appex"
         info = self.info(extension=True)
         for overrides in [
-            {"CFBundleIdentifier": "com.thatcube.Plozz.Widgets"},
+            {"CFBundleIdentifier": "com.kristofferr.Plozzle.Widgets"},
             {"NSExtension": {"NSExtensionPointIdentifier": "com.apple.tv-top-shelf"}},
             {"CFBundleVersion": "122"},
         ]:

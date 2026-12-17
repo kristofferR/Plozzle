@@ -16,7 +16,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         continueAfterFailure = false
         for focusStyle in ["system", "highlight", "outlined"] {
             for framed in [false, true] {
-                let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+                let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
                 app.launchArguments = [
                     "--production-home-fixture", "--pinned-home", "--five-continue-watching",
                     "--continue-watching-action-probe",
@@ -77,7 +77,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
     private func checkContinueWatchingEnd(density: String, count: Int = 5) throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--five-continue-watching", "--cw-density=\(density)",
             "--continue-watching-action-probe", "--continue-watching-use-default",
@@ -180,7 +180,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         continueAfterFailure = false
         for navigation in ["--native-sidebar-home", "--pinned-home", "--top-bar-home"] {
             for layout in [[], ["--hero-showcase-home"], ["--immersive-home"], ["--hero-disabled-home"]] {
-                let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+                let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
                 app.launchArguments = ["--production-home-fixture", navigation] + layout
                 app.launch()
                 defer { app.terminate() }
@@ -251,7 +251,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         for navigation in ["--top-bar-home", "--pinned-home", "--native-sidebar-home"] {
             for layout in [[], ["--hero-showcase-home"], ["--immersive-home"], ["--hero-disabled-home"]] {
                 for delayed in [false, true] {
-                    let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+                    let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
                     app.launchArguments = ["--production-home-fixture", navigation] + layout
                         + (delayed ? ["--slow-home-load"] : [])
                     app.launch()
@@ -274,7 +274,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         continueAfterFailure = false
         for navigation in ["--top-bar-home", "--pinned-home", "--native-sidebar-home"] {
             for watchlist in [false, true] {
-                let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+                let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
                 app.launchArguments = [
                     "--production-home-fixture", "--home-browse-fixture",
                     "--hero-disabled-home", "--real-root-pages", "--slow-home-browse", navigation
@@ -372,7 +372,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
         for outcome in ["--empty-home-browse", "--failed-home-browse"] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             app.launchArguments = [
                 "--production-home-fixture", "--home-browse-fixture", "--hero-disabled-home",
                 "--top-bar-home", "--slow-home-browse", outcome
@@ -406,7 +406,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
     func testHorizontalHomeWatchlistAndSearchForegroundClearance() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--top-bar-home", "--real-root-pages"]
         app.launch()
         defer { app.terminate() }
@@ -487,7 +487,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         ]
         for configuration in configurations {
             for opensDetails in [false, true] {
-                let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+                let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
                 app.launchArguments = [
                     "--production-home-fixture", "--continue-watching-action-probe"
                 ] + configuration + (opensDetails ? ["--continue-watching-open-details"] : [])
@@ -537,7 +537,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         let updated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: element)
         let result = XCTWaiter.wait(for: [updated], timeout: 10)
         if result != .completed {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             let tree = XCTAttachment(string: app.debugDescription)
             tree.name = "continue-watching-command-failure"
             tree.lifetime = .keepAlways
@@ -553,7 +553,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
         for emptyResume in [true, false] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             app.launchArguments = ["--production-home-fixture", "--carousel-episode", "--continue-watching-action-probe",
                                    "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
                 + (emptyResume ? ["--empty-home-resume"] : [])
@@ -594,7 +594,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
         for layout in [["--hero-disabled-home"], [], ["--immersive-home"], ["--hero-showcase-home"]] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             app.launchArguments = [
                 "--production-home-fixture", "--continue-watching-action-probe",
                 "--continue-watching-use-default", "--continue-watching-episode"
@@ -628,7 +628,7 @@ final class ProductionHomeNavigationTests: XCTestCase {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
         let attach = ProcessInfo.processInfo.environment["PLOZZ_PERFORMANCE_ATTACH"] == "1"
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         if attach {
             XCTAssertEqual(app.state, .runningForeground, "The profiling runner must own the already-running fixture.")
         } else {

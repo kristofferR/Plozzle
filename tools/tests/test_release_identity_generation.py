@@ -87,14 +87,14 @@ EOF
                     for path in (root / "signing-paths").read_text().splitlines()
                 ]
 
-            self.assertEqual(app_groups(), [["group.com.thatcube.Plozz"]] * 2)
+            self.assertEqual(app_groups(), [["group.com.kristofferr.Plozzle"]] * 2)
             for suffix in [".selfbuild", ".first-run.fixture", ".preview"]:
                 result = bake(PLOZZ_BUILD_NUMBER="4000", PLOZZ_ID_SUFFIX=suffix)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(app_groups(), [[], []], suffix)
             result = bake(**selected)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(app_groups(), [["group.com.thatcube.Plozz"]] * 2)
+            self.assertEqual(app_groups(), [["group.com.kristofferr.Plozzle"]] * 2)
             (root / "Widgets/NewWidget.swift").touch()
             result = bake(**selected)
             self.assertEqual(result.returncode, 0, result.stderr)

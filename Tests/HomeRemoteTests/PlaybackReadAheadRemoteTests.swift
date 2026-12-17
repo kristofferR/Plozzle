@@ -3,7 +3,7 @@ import XCTest
 @MainActor
 final class PlaybackReadAheadRemoteTests: XCTestCase {
     func testControlsDelayAdjustsByQuarterSecondsAndRetainsFocus() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--read-ahead-settings-fixture", "--playback-settings-workspace", "--zoom-settings-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -22,7 +22,7 @@ final class PlaybackReadAheadRemoteTests: XCTestCase {
     }
 
     func testSDHPreferenceIsAvailableWithoutSubtitleDownloads() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--read-ahead-settings-fixture", "--subtitle-settings-workspace"]
         app.launch()
         defer { app.terminate() }
@@ -73,7 +73,7 @@ final class PlaybackReadAheadRemoteTests: XCTestCase {
     }
 
     func testFocusOnlyPreviewsAndSelectPersistsAcrossLaunches() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--read-ahead-settings-fixture", "--playback-settings-workspace", "--reset-read-ahead"
         ]
@@ -132,7 +132,7 @@ final class PlaybackReadAheadRemoteTests: XCTestCase {
     }
 
     func testLiveBufferOnlyPersistsOnSelectAndKeepsVideoBufferIndependent() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--read-ahead-settings-fixture", "--playback-settings-workspace", "--reset-read-ahead"
         ]
@@ -194,7 +194,7 @@ final class PlaybackReadAheadRemoteTests: XCTestCase {
     }
 
     func testPlaybackAudioRowNoLongerOffersHeightConversion() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--read-ahead-settings-fixture"]
         app.launch()
         defer { app.terminate() }
