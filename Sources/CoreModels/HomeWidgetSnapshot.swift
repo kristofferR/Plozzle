@@ -52,12 +52,12 @@ public struct HomeWidgetSnapshot: Codable, Equatable, Sendable {
     public func route(for url: URL, authorizedScope: String?, now: Date = Date()) -> Route? {
         guard authorizedScope == scope, now < expiresAt,
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              components.scheme == "plozz", components.host == "widget",
+              components.scheme == "plozzle", components.host == "widget",
               components.path == "/\(scope)", components.queryItems?.count == 1,
               let item = components.queryItems?.first, item.name == "card" else { return nil }
         if let card = upcoming.first(where: { $0.id == item.value }) { return .upcoming(card.id) }
         guard let card = watching.first(where: { $0.id == item.value }),
-              let destination = card.destination, destination.scheme == "plozz" else { return nil }
+              let destination = card.destination, destination.scheme == "plozzle" else { return nil }
         return .watching(destination)
     }
 }
@@ -73,8 +73,8 @@ public struct HomeWidgetStore: Sendable {
     private static let maximumBytes = 4 * 1_024 * 1_024
     private static let log = Logger(subsystem: "com.plozz.app", category: "home-widgets")
     public static let shared: Self? = {
-        guard ["com.thatcube.Plozz", "com.thatcube.Plozz.Widgets"].contains(Bundle.main.bundleIdentifier),
-              let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.thatcube.Plozz")
+        guard ["com.kristofferr.Plozzle", "com.kristofferr.Plozzle.Widgets"].contains(Bundle.main.bundleIdentifier),
+              let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.kristofferr.Plozzle")
         else { return nil }
         return Self(directory: group.appendingPathComponent("Library/Caches/HomeWidgets-v1", isDirectory: true))
     }()
