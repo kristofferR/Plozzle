@@ -1,5 +1,5 @@
 {
-  "originHash" : "97726cb8612265c5b78fff4d86a94533d0ca734b3d6ebf1fc3f9d3b9ab964bb5",
+  "originHash" : "252f3741b1d2d386ad609e1978f6b33f1ec83ac5ba666fbe613ea7c20216222b",
   "pins" : [
     {
       "identity" : "aetherengine",
@@ -25,6 +25,15 @@
       "state" : {
         "revision" : "caff700968700467c089a3f38c8b4180620518b5",
         "version" : "2.2.0"
+      }
+    },
+    {
+      "identity" : "libtruehd",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/superuser404notfound/LibTrueHD",
+      "state" : {
+        "revision" : "75d2090039f09a52ac7bcc81e78fb2dafb1371af",
+        "version" : "3.2.1"
       }
     },
     {

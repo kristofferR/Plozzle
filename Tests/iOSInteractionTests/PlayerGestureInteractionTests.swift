@@ -9,7 +9,7 @@ final class PlayerGestureInteractionTests: XCTestCase {
         super.setUp()
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .landscapeLeft
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--rotation-player-fixture", "--gesture-player-fixture", "--auto"]
         openPlayerAndRevealControls()
     }

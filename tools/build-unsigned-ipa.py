@@ -130,7 +130,7 @@ def prepare_public_config(source):
 def verify_info(info, platform, *, extension=False, app_version=None):
     name, point = EXTENSIONS[platform]
     suffix = "." + name if extension else ""
-    if info.get("CFBundleIdentifier") != "com.thatcube.Plozz.selfbuild" + suffix:
+    if info.get("CFBundleIdentifier") != "com.kristofferr.Plozzle.selfbuild" + suffix:
         raise ValueError("Unexpected self-build bundle identity")
     if extension and info.get("NSExtension", {}).get("NSExtensionPointIdentifier") != point:
         raise ValueError("Unexpected self-build extension point")

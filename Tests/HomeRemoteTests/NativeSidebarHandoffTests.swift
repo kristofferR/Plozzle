@@ -12,8 +12,8 @@ final class NativeSidebarHandoffTests: XCTestCase {
     }
 
     private func inspectSearchTags(language: String, labels: [String]) throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let resubmit = "com.thatcube.Plozz.test.search-tags.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let resubmit = "com.kristofferr.Plozzle.test.search-tags.\(UUID().uuidString)"
         app.launchEnvironment["PLOZZ_FIXTURE_RESUBMIT_QUERY"] = resubmit
         app.launchArguments = ["--all-search-scopes", "-AppleLanguages", "(\(language))"]
         app.launch()
@@ -83,7 +83,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
 
     func testUnavailableImportedLinkShowsFailureOnPushedDetail() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--native-sidebar-detail-fixture", "--unavailable-external-title",
                                "-com.plozz.syncSetup.enabled", "NO", "-AppleLanguages", "(en)"]
         app.launch()
@@ -105,7 +105,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
     }
 
     func testEmptySearchBrowsePlacesFilterBesideFirstRailTitle() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--discover-fixture", "--embedded-discover", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -119,7 +119,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
 
     func testDiscoverNotInLibraryCanBeSelectedAndClearedWithRemote() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--discover-fixture", "--embedded-discover", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -163,7 +163,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
     }
 
     func testAvailableNowReachesPopularMovieWithoutFocusingPlaceholders() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--discover-fixture", "--embedded-discover", "--sparse-owned-discover",
                                "--exhausted-trending", "-AppleLanguages", "(en)"]
         app.launch()
@@ -184,8 +184,8 @@ final class NativeSidebarHandoffTests: XCTestCase {
     private func verifyDictatedSearch(fromPlayer: Bool) throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let notification = "com.thatcube.Plozz.test.search.\(UUID().uuidString)"
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let notification = "com.kristofferr.Plozzle.test.search.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchEnvironment["PLOZZ_FIXTURE_DICTATED_SEARCH"] = notification
         app.launchArguments = ["--native-sidebar-detail-fixture", "-com.plozz.syncSetup.enabled", "NO",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
@@ -234,7 +234,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
     func testMetadataProvidersBackReturnsToArtwork() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--native-sidebar-detail-fixture", "--focus-trail", "-com.plozz.syncSetup.enabled", "NO",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -348,7 +348,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
     ) throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--native-sidebar-detail-fixture", "-com.plozz.syncSetup.enabled", "NO",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -397,7 +397,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
 
     private func exerciseBackToTop(showsHero: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--native-sidebar-home"]
             + [showsHero ? "--hero-showcase-home" : "--immersive-home"]
         app.launch()
@@ -458,7 +458,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
 
     func testRightReturnsToShowcaseWithoutReactivatingHome() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--native-sidebar-home", "--hero-showcase-home"]
         app.launch()
         defer { app.terminate() }
@@ -488,7 +488,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
 
     private func exerciseHomeReselection(layout: [String], showsHero: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--native-sidebar-home"] + layout
         app.launch()
         defer { app.terminate() }
@@ -584,7 +584,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
 
     private func exerciseProductionHome(enterUsing button: XCUIRemote.Button) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--native-sidebar-home"]
         app.launchEnvironment["PLZHFOCUS_STDOUT"] = "1"
         app.launch()
@@ -624,7 +624,7 @@ final class NativeSidebarHandoffTests: XCTestCase {
 
     private func exerciseNativeSidebar(enterUsing button: XCUIRemote.Button) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--native-sidebar-handoff-fixture"]
         app.launch()
         defer { app.terminate() }
